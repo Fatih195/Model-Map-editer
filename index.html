@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Model Viewer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.177.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.177.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="upload-panel">
+        <div class="panel-header">
+          <p class="eyebrow">3D Workspace</p>
+          <h1>Model Yükle</h1>
+          <p class="panel-copy">
+            Sol panelden `GLB` veya `GLTF` dosyanı seç. Yüklendiği anda sağdaki
+            viewer içinde görünür ve fare ile döndürülebilir.
+          </p>
+        </div>
+
+        <input
+          id="modelInput"
+          class="visually-hidden-input"
+          type="file"
+          multiple
+          accept=".glb,.gltf,.bin,.png,.jpg,.jpeg,.webp,model/gltf-binary,model/gltf+json"
+        />
+        <div class="upload-dropzone" role="button" tabindex="0" aria-controls="modelInput">
+          <span class="upload-cta" aria-hidden="true">Dosya Sec</span>
+          <span class="upload-title">GLB veya GLTF Yukle</span>
+          <span class="upload-subtitle">veya buraya sürükleyip bırak</span>
+        </div>
+
+        <div class="meta-card">
+          <div>
+            <span class="meta-label">Durum</span>
+            <strong id="statusText">Hazır</strong>
+            <p id="statusDetail" class="status-detail">Viewer başlatıldı.</p>
+          </div>
+          <div>
+            <span class="meta-label">Aktif Dosya</span>
+            <strong id="fileName">Henüz yüklenmedi</strong>
+          </div>
+        </div>
+
+        <div class="library-card">
+          <div class="library-header">
+            <span class="meta-label">Yüklenen Modeller</span>
+            <button id="exitMoveModeBtn" class="mini-button" type="button" disabled>
+              Taşıma Modundan Çık
+            </button>
+          </div>
+          <div id="modelLibrary" class="model-library">
+            <p class="library-empty">Henüz yüklenen model yok.</p>
+          </div>
+          <div id="movePad" class="move-pad is-disabled">
+            <button class="move-btn" type="button" data-move="forward">Ileri</button>
+            <div class="move-row">
+              <button class="move-btn" type="button" data-move="left">Sol</button>
+              <button class="move-btn" type="button" data-move="backward">Geri</button>
+              <button class="move-btn" type="button" data-move="right">Sag</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls-card">
+          <span class="meta-label">Kontroller</span>
+          <p>Sol tık: Döndür</p>
+          <p>Sağ tık: Kaydır</p>
+          <p>Tekerlek: Yakınlaştır</p>
+          <p>Model seçiliyken soldaki butonlarla taşı</p>
+          <p>Viewer ustundeki X, Y, Z cubuklariyla modeli cevir</p>
+        </div>
+      </aside>
+
+      <main class="viewer-panel">
+        <div class="viewer-topbar">
+          <div>
+            <p class="eyebrow">Live Viewer</p>
+            <h2>Blender Tarzı Görünüm</h2>
+          </div>
+          <button id="resetViewBtn" class="ghost-button" type="button">Görünümü Sıfırla</button>
+        </div>
+
+        <div class="viewer-stage">
+          <canvas id="viewerCanvas"></canvas>
+          <div id="emptyState" class="empty-state">
+            <p>Henüz model yok</p>
+            <span>Bir `.glb` veya `.gltf` dosyası yüklediğinde burada görünecek.</span>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
